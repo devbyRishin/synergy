@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Enrollment | Synergy Institute</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #0f172a;
+            color: white;
+            font-family: 'Inter', sans-serif;
+        }
+        .form-glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 2rem;
+        }
+        .input-group input, .input-group select {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s;
+        }
+        .input-group input:focus, .input-group select:focus {
+            border-color: #fbbf24;
+            box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.2);
+            outline: none;
+        }
+        option { background: #1e293b; }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-6">
+
+    <div class="w-full max-w-4xl">
+        <div class="text-center mb-10">
+            <h1 class="text-4xl font-black text-white italic">COURSE <span class="text-yellow-400">ENROLLMENT</span></h1>
+            <p class="text-gray-400 mt-2">Join the league of achievers in Navsari</p>
+        </div>
+
+        <div class="form-glass p-8 md:p-12 shadow-2xl">
+            <form id="enrollmentForm" class="space-y-8">
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="input-group">
+                        <label class="text-xs font-bold text-yellow-400 uppercase tracking-widest">Student Full Name</label>
+                        <input type="text" placeholder="Enter name as per marksheet" class="w-full p-4 rounded-xl mt-2" required>
+                    </div>
+                    <div class="input-group">
+                        <label class="text-xs font-bold text-yellow-400 uppercase tracking-widest">Parent's Phone Number</label>
+                        <input type="tel" placeholder="+91 00000 00000" class="w-full p-4 rounded-xl mt-2" required>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="input-group">
+                        <label class="text-xs font-bold text-yellow-400 uppercase tracking-widest">Select Academic Wing</label>
+                        <select id="wingSelect" onchange="updateBatches()" class="w-full p-4 rounded-xl mt-2" required>
+                            <option value="">-- Choose Wing --</option>
+                            <option value="science">Science Wing (11th-12th)</option>
+                            <option value="commerce">Commerce Wing (11th-12th)</option>
+                            <option value="it">Digital Skills & IT</option>
+                            <option value="secondary">Secondary (8th-10th)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label class="text-xs font-bold text-yellow-400 uppercase tracking-widest">Target Batch / Course</label>
+                        <select id="batchSelect" class="w-full p-4 rounded-xl mt-2" required disabled>
+                            <option value="">First select a wing...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="input-group">
+                        <label class="text-xs font-bold text-yellow-400 uppercase tracking-widest">Medium</label>
+                        <div class="flex space-x-4 mt-3">
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="radio" name="medium" value="english" class="accent-yellow-400"> <span>English</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="radio" name="medium" value="gujarati" class="accent-yellow-400"> <span>Gujarati</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="text-xs font-bold text-yellow-400 uppercase tracking-widest">Previous School/College Name</label>
+                        <input type="text" class="w-full p-4 rounded-xl mt-2">
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-700 pt-8 flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="flex items-start space-x-3">
+                        <input type="checkbox" id="terms" class="mt-1 accent-yellow-400" required>
+                        <label for="terms" class="text-xs text-gray-400">I agree to the Synergy Institute terms of conduct and fee refund policy.</label>
+                    </div>
+                    <button type="submit" class="w-full md:w-auto bg-yellow-400 text-black px-12 py-4 rounded-xl font-black hover:bg-yellow-300 transform active:scale-95 transition shadow-lg shadow-yellow-400/20">
+                        SUBMIT ENROLLMENT
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const courseData = {
+            science: ["JEE Main + Advanced", "NEET Medical", "GUJCET Prep", "11th-12th Board Only"],
+            commerce: ["11th-12th Accounts & Stats", "C.A. Foundation", "Tally Prime Certification"],
+            it: ["Python for Engineering", "Full Stack Web Development", "CCC Government Course", "Basic Office Automation"],
+            secondary: ["Class 8th Foundation", "Class 9th Masterclass", "Class 10th Board Booster"]
+        };
+
+        function updateBatches() {
+            const wing = document.getElementById('wingSelect').value;
+            const batchDropdown = document.getElementById('batchSelect');
+            
+            batchDropdown.innerHTML = '<option value="">-- Select Specific Batch --</option>';
+            
+            if (wing && courseData[wing]) {
+                batchDropdown.disabled = false;
+                courseData[wing].forEach(course => {
+                    const option = document.createElement('option');
+                    option.value = course.toLowerCase().replace(/ /g, '-');
+                    option.textContent = course;
+                    batchDropdown.appendChild(option);
+                });
+            } else {
+                batchDropdown.disabled = true;
+                batchDropdown.innerHTML = '<option value="">First select a wing...</option>';
+            }
+        }
+
+        // Form submission simulation
+        document.getElementById('enrollmentForm').onsubmit = function(e) {
+            e.preventDefault();
+            alert("Success! Your enrollment request has been sent to Synergy Admin Panel.");
+        };
+    </script>
+</body>
+</html>

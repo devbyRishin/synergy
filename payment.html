@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergy Pay | Secure Fee Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .pay-shadow { box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1); }
+        .step-active { color: #1d4ed8; border-bottom: 3px solid #1d4ed8; }
+        .method-card:hover { border-color: #3b82f6; background-color: #eff6ff; }
+    </style>
+</head>
+<body class="bg-slate-100 flex items-center justify-center min-h-screen p-4">
+
+    <div class="bg-white w-full max-w-2xl rounded-3xl overflow-hidden pay-shadow flex flex-col md:flex-row">
+        
+        <div class="bg-blue-700 w-full md:w-72 p-8 text-white">
+            <h2 class="text-xl font-bold mb-8">Payment Summary</h2>
+            <div class="space-y-6">
+                <div>
+                    <p class="text-blue-200 text-xs uppercase font-bold tracking-widest">Course</p>
+                    <p class="text-lg font-semibold">JEE Main + XII Sci</p>
+                </div>
+                <div>
+                    <p class="text-blue-200 text-xs uppercase font-bold tracking-widest">Installment</p>
+                    <p class="text-lg font-semibold italic">Quarterly Fee</p>
+                </div>
+                <hr class="border-blue-500">
+                <div>
+                    <p class="text-blue-200 text-xs uppercase font-bold tracking-widest">Total Amount</p>
+                    <p class="text-3xl font-black text-yellow-400">₹18,500</p>
+                </div>
+            </div>
+            <div class="mt-20 text-xs text-blue-200">
+                <i class="fas fa-shield-alt mr-2"></i> Secured by Synergy Pay Systems
+            </div>
+        </div>
+
+        <div class="flex-1 p-8 bg-white">
+            <div class="flex space-x-6 mb-8 text-sm font-bold text-gray-400">
+                <span id="step1-tab" class="step-active pb-2">1. DETAILS</span>
+                <span id="step2-tab" class="pb-2">2. PAYMENT</span>
+            </div>
+
+            <div id="step1-form" class="space-y-5 animate__animated animate__fadeIn">
+                <h3 class="text-xl font-bold text-slate-800">Generate Your Receipt</h3>
+                <div>
+                    <label class="text-xs font-bold text-slate-500 uppercase">Student Full Name</label>
+                    <input type="text" id="custName" placeholder="Rishinkumar Yadav" class="w-full mt-1 border-b-2 border-slate-200 p-2 focus:border-blue-500 outline-none transition">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-xs font-bold text-slate-500 uppercase">Phone No.</label>
+                        <input type="tel" id="custPhone" placeholder="76985 66162" class="w-full mt-1 border-b-2 border-slate-200 p-2 focus:border-blue-500 outline-none transition">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-slate-500 uppercase">Email ID</label>
+                        <input type="email" id="custEmail" placeholder="yadav@gmail.com" class="w-full mt-1 border-b-2 border-slate-200 p-2 focus:border-blue-500 outline-none transition">
+                    </div>
+                </div>
+                <button onclick="goToStep2()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl mt-4 transition transform active:scale-95 shadow-lg shadow-blue-200">
+                    Proceed to Methods <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+
+            <div id="step2-form" class="hidden space-y-4 animate__animated animate__fadeIn">
+                <h3 class="text-xl font-bold text-slate-800">Choose Payment Method</h3>
+                
+                <div class="method-card border-2 border-slate-100 p-4 rounded-xl cursor-pointer transition flex items-center" onclick="showUPIDetails()">
+                    <div class="bg-orange-100 text-orange-600 p-3 rounded-lg mr-4">
+                        <i class="fas fa-mobile-alt text-xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-bold">UPI Payment</p>
+                        <p class="text-xs text-gray-500">Google Pay, PhonePe, Paytm</p>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-300"></i>
+                </div>
+
+                <div class="method-card border-2 border-slate-100 p-4 rounded-xl cursor-pointer transition flex items-center">
+                    <div class="bg-blue-100 text-blue-600 p-3 rounded-lg mr-4">
+                        <i class="fas fa-university text-xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-bold">Net Banking</p>
+                        <p class="text-xs text-gray-500">All major Indian banks supported</p>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-300"></i>
+                </div>
+
+                <div class="method-card border-2 border-slate-100 p-4 rounded-xl cursor-pointer transition flex items-center">
+                    <div class="bg-purple-100 text-purple-600 p-3 rounded-lg mr-4">
+                        <i class="fas fa-credit-card text-xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-bold">Debit / Credit Card</p>
+                        <p class="text-xs text-gray-500">Visa, Mastercard, RuPay</p>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-300"></i>
+                </div>
+
+                <button onclick="simulateSuccess()" class="w-full bg-green-600 text-white font-bold py-4 rounded-xl mt-4">Confirm & Pay Now</button>
+                <button onclick="goToStep1()" class="w-full text-slate-400 text-sm font-bold">Go Back</button>
+            </div>
+
+            <div id="success-state" class="hidden text-center py-10 space-y-4 animate__animated animate__zoomIn">
+                <div class="text-6xl text-green-500 mb-4"><i class="fas fa-check-circle"></i></div>
+                <h3 class="text-2xl font-bold">Payment Successful!</h3>
+                <p class="text-gray-500">A digital receipt has been sent to your email and the Admin Panel for verification.</p>
+                <div class="bg-slate-50 p-4 rounded-xl text-left text-sm font-mono">
+                    <p>Receipt #: SYN-2026-0042</p>
+                    <p>Status: <span class="text-orange-600 font-bold">Pending Verification</span></p>
+                </div>
+                <button onclick="location.reload()" class="w-full bg-blue-600 text-white font-bold py-3 rounded-xl">Back to Home</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goToStep2() {
+            const name = document.getElementById('custName').value;
+            if(!name) { alert("Please enter student name"); return; }
+            document.getElementById('step1-form').classList.add('hidden');
+            document.getElementById('step2-form').classList.remove('hidden');
+            document.getElementById('step2-tab').classList.add('step-active');
+            document.getElementById('step1-tab').classList.remove('step-active');
+        }
+
+        function goToStep1() {
+            document.getElementById('step2-form').classList.add('hidden');
+            document.getElementById('step1-form').classList.remove('hidden');
+            document.getElementById('step1-tab').classList.add('step-active');
+            document.getElementById('step2-tab').classList.remove('step-active');
+        }
+
+        function simulateSuccess() {
+            document.getElementById('step2-form').classList.add('hidden');
+            document.getElementById('success-state').classList.remove('hidden');
+            document.getElementById('step2-tab').classList.remove('step-active');
+        }
+    </script>
+</body>
+</html>
